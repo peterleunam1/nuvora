@@ -1,0 +1,93 @@
+
+/* =========================================
+   NUVORA MOTION SYSTEM
+========================================= */
+
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-natural: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-soft: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Teléfono: flotación natural */
+@keyframes phone-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -15px, 0);
+  }
+}
+
+/* Barras: crecimiento desde la base */
+@keyframes bar-rise {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Notificación: flotación independiente */
+@keyframes notification-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* Check: pulso muy discreto */
+@keyframes success-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(164, 229, 210, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(164, 229, 210, 0.25);
+  }
+}
+
+
+/* Aplicación de las animaciones */
+.animate-phone-float {
+  animation: phone-float 7s var(--ease-soft) infinite;
+  will-change: transform;
+}
+
+.animate-notification-float {
+  animation: notification-float 6s var(--ease-soft) infinite;
+  animation-delay: -1.5s;
+  will-change: transform;
+}
+
+.animate-success-pulse {
+  animation: success-pulse 3.5s var(--ease-natural) infinite;
+}
+
+.animate-bar-rise {
+  transform-origin: bottom;
+  animation: bar-rise 1.4s var(--ease-smooth) both;
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .animate-phone-float,
+  .animate-notification-float,
+  .animate-success-pulse,
+  .animate-bar-rise {
+    animation: none !important;
+    transform: none !important;
+  }
+}
