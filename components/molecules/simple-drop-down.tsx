@@ -31,7 +31,7 @@ export function SimpleDropdown({
             group inline-flex items-center gap-1
             rounded-sm
             text-gray-500
-            ease transition-colors duration-200
+            ease transition-colorsuration-200
             hover:text-[#0F3D3E]
             focus-visible:outline-none
             focus-visible:ring-2
@@ -93,7 +93,7 @@ export function SimpleDropdown({
               focus:text-[#0F3D3E]
             "
           >
-            <a href={item.href}>
+            <a href={item.href} className="w-full">
               {item.label}
             </a>
           </DropdownMenuItem>
