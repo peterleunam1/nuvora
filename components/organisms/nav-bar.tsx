@@ -1,3 +1,5 @@
+"use client"
+
 import { Menu } from "lucide-react";
 
 import {
@@ -10,6 +12,7 @@ import {
 import { BrandLogo } from "../atoms/logo";
 import { SimpleDropdown } from "../molecules/simple-drop-down";
 import { NavLink } from "../molecules/nav-link";
+import { useEffect, useState } from "react";
 
 // Opciones de Features
 const featureItems = [
@@ -44,14 +47,30 @@ const registerItems = [
 ];
 
 export function Navbar() {
+   const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const headerClassName: string = `
+        sticky top-0 z-50
+        w-full
+        bg-white
+        transition-all duration-300
+        ${isScrolled ? "border-b border-gray-100" : "border-b border-transparent"}
+      `
   return (
     <header
-      className="
-      sticky top-0 z-50
-      w-full
-      border-b border-gray-100
-      bg-white
-    "
+      className={headerClassName}
     >
       <nav
         aria-label="Navegación principal"
