@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Menu } from "lucide-react";
 
@@ -9,45 +9,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { BrandLogo } from "../atoms/logo";
-import { SimpleDropdown } from "../molecules/simple-drop-down";
-import { NavLink } from "../molecules/nav-link";
+
 import { useEffect, useState } from "react";
+import { Logo } from "../../../components/atoms";
+import { NavLink, SimpleDropdown } from "../../../components/molecules";
+import { featureItems, registerItems } from "../constants";
 
-// Opciones de Features
-const featureItems = [
-  {
-    label: "Beneficios",
-    href: "#beneficios",
-  },
-  {
-    label: "Funciones",
-    href: "#funciones",
-  },
-  {
-    label: "Nuestros clientes",
-    href: "#clientes",
-  },
-  {
-    label: "Prueba social",
-    href: "#prueba-social",
-  },
-];
 
-// Opciones de registro
-const registerItems = [
-  {
-    label: "Tipo negocio",
-    href: "/registro/negocio",
-  },
-  {
-    label: "Tipo cliente",
-    href: "/registro/cliente",
-  },
-];
-
-export function Navbar() {
-   const [isScrolled, setIsScrolled] = useState(false);
+export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,11 +37,9 @@ export function Navbar() {
         bg-white
         transition-all duration-300
         ${isScrolled ? "border-b border-gray-100" : "border-b border-transparent"}
-      `
+      `;
   return (
-    <header
-      className={headerClassName}
-    >
+    <header className={headerClassName}>
       <nav
         aria-label="Navegación principal"
         className="
@@ -81,7 +49,7 @@ export function Navbar() {
         "
       >
         {/* LOGO */}
-        <BrandLogo />
+        <Logo />
 
         {/* NAVEGACIÓN CENTRAL */}
         <div
@@ -138,7 +106,7 @@ export function Navbar() {
             >
               <SheetHeader className="text-left">
                 <SheetTitle>
-                  <BrandLogo width={110} />
+                  <Logo width={110} />
                 </SheetTitle>
               </SheetHeader>
 

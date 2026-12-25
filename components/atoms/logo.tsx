@@ -5,11 +5,8 @@ type BrandLogoProps = {
   width?: number;
 };
 
-export function BrandLogo({
-  href = "/",
-  width = 112,
-}: BrandLogoProps) {
-    const height: number = width / 3.5; 
+export default function BrandLogo({ href = "/", width = 112 }: BrandLogoProps) {
+  const height: number = width / 3.5;
   return (
     <a
       href={href}

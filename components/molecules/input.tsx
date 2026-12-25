@@ -3,7 +3,7 @@ import {
   forwardRef,
   type InputHTMLAttributes,
 } from "react";
-import { Typography } from "./typography";
+import { Typography } from "../atoms";
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -93,3 +93,4 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 );
 
 Input.displayName = "Input";
+export default Input;

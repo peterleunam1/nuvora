@@ -1,4 +1,4 @@
-import { Typography } from "./typography";
+import { Typography } from "../atoms";
 
 
 type StatItemProps = {
@@ -6,7 +6,7 @@ type StatItemProps = {
   label: string;
 };
 
-export function StatItem({ value, label }: StatItemProps) {
+export default function StatItem({ value, label }: StatItemProps) {
   return (
     <div className="flex flex-col gap-1">
       <Typography

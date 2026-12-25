@@ -2,8 +2,8 @@
 import { ChevronDown } from "lucide-react";
 
 
-import { Typography } from "../atoms/typography";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { Typography } from "../atoms";
 
 type DropdownItem = {
   label: string;
@@ -17,7 +17,7 @@ type SimpleDropdownProps = {
   minWidth?: string;
 };
 
-export function SimpleDropdown({
+export default function SimpleDropdown({
   label,
   items,
   align = "start",

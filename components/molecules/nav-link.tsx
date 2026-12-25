@@ -1,12 +1,12 @@
 
 import type { AnchorHTMLAttributes } from "react";
-import { Typography } from "../atoms/typography";
+import { Typography } from "../atoms";
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   active?: boolean;
 };
 
-export function NavLink({
+export default function NavLink({
   active = false,
   className = "",
   children,

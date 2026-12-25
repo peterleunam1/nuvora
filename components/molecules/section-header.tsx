@@ -1,10 +1,10 @@
 
 import type { ReactNode } from "react";
-import { Typography } from "../atoms/typography";
+import { Typography } from "../atoms";
 
 type SectionHeaderProps = {
   eyebrow: string;
-  title: ReactNode;
+  title: ReactNode | string;
   description?: string;
   variant?: "hero" | "section";
   alignment?: "left" | "center";
@@ -25,7 +25,7 @@ const variants = {
   },
 };
 
-export function SectionHeader({
+export default function SectionHeader({
   eyebrow,
   title,
   description,
@@ -61,7 +61,7 @@ export function SectionHeader({
       {variant === "hero" ? (
         <h1
           className={`
-            mt-5 max-w-[540px]
+            mt-5 max-w-135
             font-bold tracking-[-0.045em]
             ${isDark ? "text-white" : "text-[#17211F]"}
             ${styles.title}
@@ -72,7 +72,7 @@ export function SectionHeader({
       ) : (
         <h2
           className={`
-            mt-3 max-w-[650px]
+            mt-3 max-w-162.5
             font-bold tracking-[-0.035em]
             ${isDark ? "text-white" : "text-[#17211F]"}
             ${styles.title}
@@ -87,7 +87,7 @@ export function SectionHeader({
           variant="description"
           className={`
             ${styles.gap}
-            max-w-[620px]
+            max-w-155
             ${isDark ? "text-white/65" : "text-gray-500"}
             ${styles.description}
           `}

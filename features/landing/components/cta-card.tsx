@@ -1,6 +1,7 @@
 'use client'
-import { Button } from "../atoms/button";
-import { Typography } from "../atoms/typography";
+
+import { Button, Typography } from "@/components/atoms";
+
 
 type CTACardProps = {
   eyebrow: string;
@@ -10,7 +11,7 @@ type CTACardProps = {
   onClick?: () => void;
 };
 
-export function CTACard({
+export default function CTACard({
   eyebrow,
   title,
   description,

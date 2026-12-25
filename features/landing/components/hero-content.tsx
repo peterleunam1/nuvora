@@ -1,17 +1,14 @@
-
+import Button from "@/components/atoms/button";
+import SectionHeader from "@/components/molecules/section-header";
 import { ArrowRight } from "lucide-react";
-import { SectionHeader } from "./section-header";
-import { Button } from "../atoms/button";
-
 
 type HeroContentProps = {
   onStart?: () => void;
 };
 
-export function HeroContent({ onStart }: HeroContentProps) {
+export default function HeroContent({ onStart }: HeroContentProps) {
   return (
-    <div className="flex max-w-[560px] flex-col items-start">
-
+    <div className="flex max-w-140 flex-col items-start">
       <SectionHeader
         variant="hero"
         eyebrow="Finanzas para pequeños negocios"
@@ -36,7 +33,7 @@ export function HeroContent({ onStart }: HeroContentProps) {
           variant="dark"
           onClick={onStart}
           className="
-            min-h-[54px]
+            min-h-13.5
             rounded-full
             px-8
             text-sm

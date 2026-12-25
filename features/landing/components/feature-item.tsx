@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { FeatureIcon } from "../atoms/feature-icon";
-import { Typography } from "../atoms/typography";
+import {Typography, FeatureIcon} from "@/components/atoms";
 
 type FeatureItemProps = {
   icon: LucideIcon;
@@ -8,7 +7,7 @@ type FeatureItemProps = {
   description: string;
 };
 
-export function FeatureItem({
+export default function FeatureItem({
   icon,
   title,
   description,

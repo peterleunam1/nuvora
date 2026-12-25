@@ -1,15 +1,9 @@
 
+import { Typography } from "@/components/atoms";
 import { ArrowUpRight } from "lucide-react";
-import { Typography } from "../atoms/typography";
+import { featureItems } from "../constants";
 
-const footerLinks = [
-  { label: "Funciones", href: "#funciones" },
-  { label: "Beneficios", href: "#beneficios" },
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "Contacto", href: "#contacto" },
-];
-
-export function SiteFooter() {
+export default function SiteFooter() {
   return (
     <footer className="bg-[#0F3D3E] text-white">
       <div className="
@@ -46,7 +40,7 @@ export function SiteFooter() {
             <Typography
               variant="description"
               className="
-                mt-4 max-w-[260px]
+                mt-4 max-w-65
                 text-xs leading-relaxed
                 text-white/60
               "
@@ -70,7 +64,7 @@ export function SiteFooter() {
               aria-label="Navegación del pie de página"
               className="flex flex-col gap-3"
             >
-              {footerLinks.map((link) => (
+              {featureItems.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}

@@ -1,12 +1,15 @@
+import {Typography} from "@/components/atoms";
 import { PropsWithChildren } from "react";
-import { SectionHeader } from "../molecules/section-header";
-import { Typography } from "../atoms/typography";
+import { SectionHeader } from "@/components/molecules";
+
+
 
 export default function BenefitsSection({ children }: PropsWithChildren) {
   return (
     <section
       id="beneficios"
-      className="       mx-auto
+      className="       
+      mx-auto
             max-w-7xl
             items-center
             gap-12
@@ -36,12 +39,10 @@ export default function BenefitsSection({ children }: PropsWithChildren) {
             description="
               "
           />
-          <Typography
-            variant="description"
-            className="text-sm"
-        >
-Combinamos tecnología confiable con una experiencia simple, para que dediques tu tiempo a vender y no a cuadrar cuentas.
-        </Typography>
+          <Typography variant="description" className="text-sm">
+            Combinamos tecnología confiable con una experiencia simple, para que
+            dediques tu tiempo a vender y no a cuadrar cuentas.
+          </Typography>
         </div>
         <hr />
         {/* Contenido rojo: componente existente */}

@@ -1,4 +1,4 @@
-import { Typography } from "../atoms/typography";
+import { Typography } from "@/components/atoms";
 
 
 type FunctItemProps = {
@@ -8,7 +8,7 @@ type FunctItemProps = {
   onActivate: () => void;
 };
 
-export function FunctItem({
+export default function FunctItem({
   title,
   description,
   active = false,
@@ -33,7 +33,7 @@ export function FunctItem({
       {/* Línea de selección */}
       <span
         className={`
-          w-[2px] shrink-0 self-stretch rounded-full
+          w-0.5 shrink-0 self-stretch rounded-full
           transition-all duration-400 ease
           ${
             active

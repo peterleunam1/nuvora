@@ -1,3 +1,6 @@
+import { getDarkenColor } from "@/shared/utils";
+import Image from "next/image";
+
 type BrandVisualProps = {
   initials?: string;
   image?: string;
@@ -5,26 +8,14 @@ type BrandVisualProps = {
   alt?: string;
 };
 
-function darkenColor(hex: string, amount = 0.6) {
-  const normalized = hex.replace("#", "");
 
-  const r = parseInt(normalized.substring(0, 2), 16);
-  const g = parseInt(normalized.substring(2, 4), 16);
-  const b = parseInt(normalized.substring(4, 6), 16);
-
-  const darken = (value: number) =>
-    Math.round(value * (1 - amount));
-
-  return `rgb(${darken(r)}, ${darken(g)}, ${darken(b)})`;
-}
-
-export function BrandVisual({
+export default function BrandVisual({
   initials,
   image,
   background = "#EAF1EF",
   alt = "Imagen del negocio",
 }: BrandVisualProps) {
-  const initialsColor = darkenColor(background);
+  const initialsColor = getDarkenColor(background);
 
   return (
     <div
@@ -32,9 +23,11 @@ export function BrandVisual({
       style={{ backgroundColor: background }}
     >
       {image ? (
-        <img
+        <Image
           src={image}
           alt={alt}
+          width={160}
+          height={160}
           className="h-full w-full object-cover"
         />
       ) : (

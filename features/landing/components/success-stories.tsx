@@ -1,12 +1,12 @@
 
 import type { ReactNode } from "react";
-import { SectionHeader } from "../molecules/section-header";
+import { SectionHeader } from "@/components/molecules";
 
 type SuccessStoriesSectionProps = {
   children: ReactNode;
 };
 
-export function SuccessStoriesSection({
+export default function SuccessStoriesSection({
   children,
 }: SuccessStoriesSectionProps) {
   return (

@@ -1,14 +1,15 @@
-
+"use client"
 import { useState, type FormEvent } from "react";
 import { LockKeyhole, ArrowRight } from "lucide-react";
-import { Button } from "../atoms/button";
-import { Input } from "../atoms/input";
+import { Button } from "@/components/atoms";
+import { Input } from "@/components/molecules";
+
 
 type ContactFormProps = {
   onSubmitEmail?: (email: string) => void;
 };
 
-export function ContactForm({
+export default function ContactForm({
   onSubmitEmail,
 }: ContactFormProps) {
   const [email, setEmail] = useState("");
@@ -51,8 +52,8 @@ export function ContactForm({
         variant="dark"
         className="
           mt-3 w-full
-          !rounded-full
-          !py-3.5
+          rounded-full!
+          py-3.5!
           text-[11px]
         "
       >

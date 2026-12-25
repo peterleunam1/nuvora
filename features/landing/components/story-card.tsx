@@ -1,5 +1,6 @@
-import { BrandVisual } from "../molecules/brand-visual";
-import { StoryContent } from "../molecules/story-content";
+import { Card } from "@/components/atoms";
+import { BrandVisual } from "@/components/molecules";
+import StoryContent from "./story-content";
 
 export type StoryCardProps = {
   initials?: string;
@@ -11,7 +12,7 @@ export type StoryCardProps = {
   href?: string;
 };
 
-export function StoryCard({
+export default function StoryCard({
   initials,
   image,
   background,
@@ -21,7 +22,7 @@ export function StoryCard({
   href,
 }: StoryCardProps) {
   return (
-    <article className="flex h-full flex-col gap-4 rounded-2xl bg-white p-3 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <Card>
       <BrandVisual
         initials={initials}
         image={image}
@@ -37,6 +38,6 @@ export function StoryCard({
           href={href}
         />
       </div>
-    </article>
+    </Card>
   );
 }

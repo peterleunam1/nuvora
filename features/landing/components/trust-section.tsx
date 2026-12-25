@@ -1,6 +1,6 @@
-import { StatItem } from "../atoms/stat-item";
-import { Typography } from "../atoms/typography";
-import { SectionHeader } from "../molecules/section-header";
+import { Typography } from "@/components/atoms";
+import { SectionHeader, StatItem } from "@/components/molecules";
+
 
 
 type TrustStat = {
@@ -17,7 +17,7 @@ type TrustSectionProps = {
   avatarInitial?: string;
 };
 
-export function TrustSection({
+export default function TrustSection({
   stats,
   quote,
   customerName,

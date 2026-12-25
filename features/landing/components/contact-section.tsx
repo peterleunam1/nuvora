@@ -1,12 +1,12 @@
-import { ContactForm } from "../molecules/contact-form";
-import { SectionHeader } from "../molecules/section-header";
+import { SectionHeader } from "@/components/molecules";
+import ContactForm from "./contact-form";
 
 
 type ContactSectionProps = {
   onSubmitEmail?: (email: string) => void;
 };
 
-export function ContactSection({
+export default function ContactSection({
   onSubmitEmail,
 }: ContactSectionProps) {
   return (

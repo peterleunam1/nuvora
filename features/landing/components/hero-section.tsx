@@ -1,12 +1,13 @@
-import { FinancePreview } from "../molecules/finance-preview/finance-preview";
-import { HeroContent } from "../molecules/hero-content";
+import FinancePreview from "./finance-preview/finance-preview";
+import HeroContent from "./hero-content";
+
 
 
 type HeroSectionProps = {
   onStart?: () => void;
 };
 
-export function HeroSection({ onStart }: HeroSectionProps) {
+export default function HeroSection({ onStart }: HeroSectionProps) {
   return (
     <section className="
       w-full
@@ -25,7 +26,8 @@ export function HeroSection({ onStart }: HeroSectionProps) {
         lg:grid-cols-2
         lg:gap-16
         lg:px-12
-        lg:py-15
+        lg:pb-12
+        lg:pt-8
       ">
 
         {/* Left: Content */}

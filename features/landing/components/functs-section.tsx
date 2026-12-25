@@ -1,15 +1,15 @@
+"use client"
+
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 
-import { SectionHeader } from "../molecules/section-header";
-import { FunctItem } from "../molecules/funct-item";
 
-import {
-  FunctsDashboardPreview,
+import FunctsDashboardPreview, {
   type FeatureType,
 } from "./functs-dashboard-preview";
-import { Typography } from "../atoms/typography";
+import FunctItem from "./funct-item";
+import { Typography } from "@/components/atoms";
+import { SectionHeader } from "@/components/molecules";
 
 const features: {
   id: FeatureType;
@@ -40,7 +40,7 @@ type FunctsSectionProps = {
   onExplore?: () => void;
 };
 
-export function FunctsSection({
+export default function FunctsSection({
   onExplore,
 }: FunctsSectionProps) {
   const [activeFeature, setActiveFeature] =
@@ -114,12 +114,12 @@ export function FunctsSection({
 
         {/* RIGHT: Interactive dashboard */}
         <div className="
-          relative flex min-h-[380px]
+          relative flex min-h-95
           items-center justify-center
           overflow-hidden rounded-[24px]
           bg-[#EAF1EF]
-          px-3 py-8 sm:min-h-[480px] sm:px-6
-          lg:min-h-[520px]
+          px-3 py-8 sm:min-h-120 sm:px-6
+          lg:min-h-130
         ">
           {/* Ambient glow */}
           <div

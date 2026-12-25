@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react";
 
-export function Badge({
+export default function Badge({
   className = "",
   ...props
 }: HTMLAttributes<HTMLSpanElement>) {

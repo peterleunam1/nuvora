@@ -1,5 +1,4 @@
-import { Badge } from "../atoms/badge";
-import { Typography } from "../atoms/typography";
+import { Badge, Typography } from "@/components/atoms";
 
 type StoryContentProps = {
   location: string;
@@ -8,7 +7,7 @@ type StoryContentProps = {
   href?: string;
 };
 
-export function StoryContent({
+export default function StoryContent({
   location,
   title,
   description,

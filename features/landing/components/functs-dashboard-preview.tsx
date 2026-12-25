@@ -1,18 +1,12 @@
 
+import { Typography } from "@/components/atoms";
 import {
-  ArrowDownLeft,
-  ArrowUpRight,
   Wallet,
-  ShoppingBag,
   HandCoins,
-  TrendingUp,
-  CalendarDays,
-  Clock3,
   FileSpreadsheet,
   CircleCheck,
-  Receipt,
 } from "lucide-react";
-import { Typography } from "../atoms/typography";
+import { dashboardContent } from "../constants";
 
 
 export type FeatureType = "transactions" | "loans" | "reports";
@@ -21,111 +15,7 @@ type FeaturesDashboardPreviewProps = {
   activeFeature: FeatureType;
 };
 
-const dashboardContent = {
-  transactions: {
-    eyebrow: "MOVIMIENTOS",
-    title: "Ingresos y gastos",
-    description: "Controla el dinero de tu negocio.",
-    metrics: [
-      { label: "Ingresos", value: "$3.480.000", color: "green" },
-      { label: "Gastos", value: "$1.240.000", color: "dark" },
-    ],
-    rows: [
-      {
-        title: "Venta del día",
-        category: "Ingreso",
-        amount: "+ $120.000",
-        icon: ArrowDownLeft,
-        positive: true,
-      },
-      {
-        title: "Compra de mercancía",
-        category: "Gasto",
-        amount: "- $65.000",
-        icon: ShoppingBag,
-        positive: false,
-      },
-      {
-        title: "Pago de servicios",
-        category: "Gasto",
-        amount: "- $45.000",
-        icon: Receipt,
-        positive: false,
-      },
-    ],
-    chart: [40, 65, 50, 85, 70, 100],
-  },
-
-  loans: {
-    eyebrow: "CUENTAS POR COBRAR",
-    title: "Préstamos y cobros",
-    description: "Ten tus cuentas pendientes bajo control.",
-    metrics: [
-      { label: "Por cobrar", value: "$850.000", color: "green" },
-      { label: "Abonos recibidos", value: "$320.000", color: "dark" },
-    ],
-    rows: [
-      {
-        title: "Juan Pérez",
-        category: "Abono recibido",
-        amount: "+ $80.000",
-        icon: HandCoins,
-        positive: true,
-      },
-      {
-        title: "María Rodríguez",
-        category: "Saldo pendiente",
-        amount: "$150.000",
-        icon: Clock3,
-        positive: false,
-      },
-      {
-        title: "Carlos Gómez",
-        category: "Próximo vencimiento",
-        amount: "$90.000",
-        icon: CalendarDays,
-        positive: false,
-      },
-    ],
-    chart: [35, 50, 45, 75, 65, 90],
-  },
-
-  reports: {
-    eyebrow: "REPORTES",
-    title: "Resumen de resultados",
-    description: "Entiende cómo evoluciona tu negocio.",
-    metrics: [
-      { label: "Balance neto", value: "$2.240.000", color: "green" },
-      { label: "Margen estimado", value: "64,3 %", color: "dark" },
-    ],
-    rows: [
-      {
-        title: "Ingresos del período",
-        category: "Resumen mensual",
-        amount: "$3.480.000",
-        icon: TrendingUp,
-        positive: true,
-      },
-      {
-        title: "Gastos del período",
-        category: "Resumen mensual",
-        amount: "$1.240.000",
-        icon: Wallet,
-        positive: false,
-      },
-      {
-        title: "Reporte disponible",
-        category: "Exportar información",
-        amount: "Excel / PDF",
-        icon: FileSpreadsheet,
-        positive: true,
-      },
-    ],
-    chart: [30, 55, 45, 75, 85, 100],
-  },
-};
-
-export function FunctsDashboardPreview({
+export default function FunctsDashboardPreview({
   activeFeature,
 }: FeaturesDashboardPreviewProps) {
   const content = dashboardContent[activeFeature];
@@ -134,7 +24,7 @@ export function FunctsDashboardPreview({
     <div
       key={activeFeature}
       className="
-        relative mx-auto w-full max-w-[490px]
+        relative mx-auto w-full max-w-122.5
         animate-dashboard-enter
         ease duration-500
       "
@@ -217,66 +107,6 @@ export function FunctsDashboardPreview({
             </div>
           ))}
         </div>
-
-        {/* Chart */}
-        {/* <div className="
-          mt-4 rounded-2xl
-          border border-[#E8EFEB]
-          bg-white p-4
-        ">
-          <div className="mb-5 flex items-center justify-between">
-            <Typography
-              variant="title"
-              className="text-sm font-semibold text-[#17211F]"
-            >
-              {activeFeature === "loans"
-                ? "Evolución de cobros"
-                : activeFeature === "reports"
-                  ? "Rendimiento del negocio"
-                  : "Actividad financiera"}
-            </Typography>
-
-            <span className="text-[10px] text-gray-400">
-              Últimos 6 meses
-            </span>
-          </div>
-
-          <div className="
-            flex h-[105px] items-end
-            justify-between gap-3
-          ">
-            {content.chart.map((height, index) => (
-              <div
-                key={index}
-                className="
-                  flex h-full flex-1 items-end
-                  justify-center gap-1
-                "
-              >
-                <div
-                  style={{ height: `${height}%` }}
-                  className="
-                    w-full max-w-[24px]
-                    rounded-t-md bg-[#0F3D3E]
-                    transition-all duration-500 ease-out
-                  "
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-3 flex items-center gap-2">
-            <span className="h-2 w-2 rounded-sm bg-[#0F3D3E]" />
-            <span className="text-[10px] text-gray-500">
-              {activeFeature === "loans"
-                ? "Cobros registrados"
-                : activeFeature === "reports"
-                  ? "Resultados del período"
-                  : "Movimientos registrados"}
-            </span>
-          </div>
-        </div> */}
-
         {/* Recent activity */}
         <div className="
           mt-4 rounded-2xl

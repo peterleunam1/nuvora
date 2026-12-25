@@ -4,8 +4,8 @@ import {
   UserRound,
   Zap,
 } from "lucide-react";
+import FeatureItem from "./feature-item";
 
-import { FeatureItem } from "../molecules/feature-item";
 
 const features = [
   {
@@ -38,7 +38,7 @@ const features = [
   },
 ];
 
-export function FeaturesSection() {
+export default function FeaturesSection() {
   return (
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">

@@ -4,7 +4,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "light" | "dark";
 };
 
-export function Button({
+export default function Button({
   variant = "dark",
   className = "",
   children,

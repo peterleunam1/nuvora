@@ -1,25 +1,18 @@
+import { chartBars } from "../../constants";
 import "./finance-preview.css";
 
 import { Check } from "lucide-react";
 
-const chartBars = [
-  { height: "40%", delay: "150ms" },
-  { height: "62%", delay: "280ms" },
-  { height: "48%", delay: "390ms" },
-  { height: "78%", delay: "520ms" },
-  { height: "92%", delay: "650ms", active: true },
-];
-
-export function FinancePreview() {
+export default function FinancePreview() {
   return (
     <div
       className="
-        relative flex min-h-[420px] w-full
+        relative flex min-h-105 w-full
         items-center justify-center
         overflow-hidden rounded-[32px]
         bg-[#EAF1EF] px-5 py-10
-        sm:min-h-[520px]
-        lg:min-h-[560px]
+        sm:min-h-130
+        lg:min-h-140
       "
     >
       {/* Decorative background glow */}
@@ -27,7 +20,7 @@ export function FinancePreview() {
         className="
           pointer-events-none absolute
           left-1/2 top-1/2
-          h-[300px] w-[300px]
+          h-75 w-75
           -translate-x-1/2 -translate-y-1/2
           rounded-full bg-white/60 blur-3xl
         "
@@ -39,13 +32,13 @@ export function FinancePreview() {
         className="
           animate-phone-float
           relative z-10
-          w-[235px]
+          w-58.75
           rounded-[42px]
           border-[9px] border-[#17211F]
           bg-[#FCFCF9]
           px-5 pb-6 pt-8
           shadow-[0_20px_50px_rgba(15,61,62,0.10)]
-          sm:w-[250px]
+          sm:w-62.5
         "
       >
         
@@ -95,7 +88,7 @@ export function FinancePreview() {
         {/* Animated chart */}
         <div
           className="
-            mt-7 flex h-[100px]
+            mt-7 flex h-25
             items-end justify-between gap-2
           "
         >
@@ -156,7 +149,7 @@ export function FinancePreview() {
 
         <p
           className="
-            max-w-[140px]
+            max-w-35
             text-xs font-semibold
             leading-relaxed text-[#17211F]
           "

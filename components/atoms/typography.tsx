@@ -12,7 +12,7 @@ const variants = {
   label: "text-xs font-medium text-gray-600",
 };
 
-export function Typography({
+export default function Typography({
   as: Component = "p",
   variant = "description",
   className = "",
