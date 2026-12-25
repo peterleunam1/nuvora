@@ -22,8 +22,7 @@ export const stories: Stories[] = [
     background: "#ADD8E6",
     location: "Tunja, Boyacá",
     title: "Fritos Ms. Milena",
-    description:
-      "Una emprendedora organiza sus cuentas y puede cumplir sus sueños de crecer.",
+    description: "Una emprendedora organiza sus cuentas y puede cumplir sus sueños de crecer.",
     href: "/historias/fritos-ms-milena",
   },
 ];

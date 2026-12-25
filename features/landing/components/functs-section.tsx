@@ -1,12 +1,8 @@
-"use client"
-
+"use client";
 
 import { useState } from "react";
 
-
-import FunctsDashboardPreview, {
-  type FeatureType,
-} from "./functs-dashboard-preview";
+import FunctsDashboardPreview, { type FeatureType } from "./functs-dashboard-preview";
 import FunctItem from "./funct-item";
 import { Typography } from "@/components/atoms";
 import { SectionHeader } from "@/components/molecules";
@@ -40,36 +36,12 @@ type FunctsSectionProps = {
   onExplore?: () => void;
 };
 
-export default function FunctsSection({
-  onExplore,
-}: FunctsSectionProps) {
-  const [activeFeature, setActiveFeature] =
-    useState<FeatureType>("transactions");
+export default function FunctsSection({ onExplore }: FunctsSectionProps) {
+  const [activeFeature, setActiveFeature] = useState<FeatureType>("transactions");
 
   return (
-    <section
-      id="funciones"
-      className="
-        overflow-hidden
-      "
-    >
-      <div className="
-            mx-auto
-        grid
-        max-w-7xl
-        grid-cols-1
-        items-center
-        gap-12
-        px-6
-        py-8
-        sm:px-10
-        lg:grid-cols-2
-        lg:gap-16
-        lg:px-12
-        lg:pt-15
-        lg:pb-26
-      ">
-
+    <section id="funciones" className="overflow-hidden">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-8 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pt-15 lg:pb-26">
         {/* LEFT: Features */}
         <div className="flex flex-col items-start">
           <SectionHeader
@@ -113,33 +85,17 @@ export default function FunctsSection({
         </div>
 
         {/* RIGHT: Interactive dashboard */}
-        <div className="
-          relative flex min-h-95
-          items-center justify-center
-          overflow-hidden rounded-[24px]
-          bg-[#EAF1EF]
-          px-3 py-8 sm:min-h-120 sm:px-6
-          lg:min-h-130
-        ">
+        <div className="relative flex min-h-95 items-center justify-center overflow-hidden rounded-[24px] bg-[#EAF1EF] px-3 py-8 sm:min-h-120 sm:px-6 lg:min-h-130">
           {/* Ambient glow */}
           <div
             aria-hidden="true"
-            className="
-              pointer-events-none absolute
-              left-1/2 top-1/2
-              h-72 w-72 -translate-x-1/2
-              -translate-y-1/2 rounded-full
-              bg-[#B9DED1]/50 blur-[70px]
-            "
+            className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B9DED1]/50 blur-[70px]"
           />
 
           <div className="relative z-10 w-full">
-            <FunctsDashboardPreview
-              activeFeature={activeFeature}
-            />
+            <FunctsDashboardPreview activeFeature={activeFeature} />
           </div>
         </div>
-
       </div>
     </section>
   );

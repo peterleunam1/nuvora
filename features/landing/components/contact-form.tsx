@@ -14,7 +14,7 @@ export default function ContactForm({ onSubmitEmail }: ContactFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: yupResolver(contactSchema),
     defaultValues: {
@@ -30,13 +30,7 @@ export default function ContactForm({ onSubmitEmail }: ContactFormProps) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="
-        w-full rounded-[22px]
-        border border-white
-        bg-white p-6
-        shadow-[0_16px_45px_rgba(15,61,62,0.07)]
-        sm:p-8
-      "
+      className="w-full rounded-[22px] border border-white bg-white p-6 shadow-[0_16px_45px_rgba(15,61,62,0.07)] sm:p-8"
     >
       <Input
         id="contact-email"
@@ -52,12 +46,7 @@ export default function ContactForm({ onSubmitEmail }: ContactFormProps) {
       <Button
         type="submit"
         variant="dark"
-        className="
-          mt-3 w-full
-          rounded-full!
-          py-3.5!
-          text-[11px]
-        "
+        className="mt-3 w-full rounded-full! py-3.5! text-[11px]"
       >
         Quiero que me contacten
         <ArrowRight size={14} />

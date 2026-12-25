@@ -21,9 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={cn("h-full", epilogue.variable)}>
-      <body className="min-h-full flex flex-col antialiased font-sans">
-        {children}
-      </body>
+      <body className="flex min-h-full flex-col font-sans antialiased">{children}</body>
     </html>
   );
 }

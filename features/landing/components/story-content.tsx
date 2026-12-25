@@ -7,12 +7,7 @@ type StoryContentProps = {
   href?: string;
 };
 
-export default function StoryContent({
-  location,
-  title,
-  description,
-  href,
-}: StoryContentProps) {
+export default function StoryContent({ location, title, description, href }: StoryContentProps) {
   return (
     <div className="flex flex-1 flex-col items-start gap-3">
       <Badge>{location}</Badge>
@@ -21,9 +16,7 @@ export default function StoryContent({
         {title}
       </Typography>
 
-      <Typography variant="description">
-        {description}
-      </Typography>
+      <Typography variant="description">{description}</Typography>
 
       {href && (
         <a

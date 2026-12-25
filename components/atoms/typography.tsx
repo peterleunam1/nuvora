@@ -18,10 +18,5 @@ export default function Typography({
   className = "",
   ...props
 }: TypographyProps) {
-  return (
-    <Component
-      className={`${variants[variant]} ${className}`}
-      {...props}
-    />
-  );
+  return <Component className={`${variants[variant]} ${className}`} {...props} />;
 }

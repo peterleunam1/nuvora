@@ -17,7 +17,7 @@ export default function LandingPage() {
     window.location.href = "/registro/negocio";
   };
   const onSubmitEmail = (email: string) => {
-    console.log("Email submitted:", email);
+    console.warn("Email submitted:", email);
   };
 
   return (
@@ -27,7 +27,7 @@ export default function LandingPage() {
       <BenefitsSection>
         <FeaturesSection />
       </BenefitsSection>
-      <FunctsSection onExplore={() => console.log("Explorar funciones")} />
+      <FunctsSection onExplore={() => {}} />
       <TrustSection
         stats={stats}
         quote="Ahora sé exactamente cuánto gana mi negocio cada mes."
@@ -46,7 +46,7 @@ export default function LandingPage() {
             title="Tu historia puede ser la siguiente."
             description="Cuéntanos cómo Nuvora apoya y acompaña cada etapa de tu emprendimiento."
             buttonText="Cuéntanos tu historia"
-            onClick={() => console.log("Abrir formulario")}
+            onClick={() => {}}
           />
         </div>
       </SuccessStoriesSection>

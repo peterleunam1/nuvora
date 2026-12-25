@@ -32,23 +32,14 @@ export default function HeroContent({ onStart }: HeroContentProps) {
         <Button
           variant="dark"
           onClick={onStart}
-          className="
-            min-h-13.5
-            rounded-full
-            px-8
-            text-sm
-            shadow-[0_8px_20px_rgba(15,61,62,0.15)]
-          "
+          className="min-h-13.5 rounded-full px-8 text-sm shadow-[0_8px_20px_rgba(15,61,62,0.15)]"
         >
           Probar gratis
           <ArrowRight size={17} />
         </Button>
       </div>
 
-      <p className="mt-5 text-xs text-gray-500">
-        Sin tarjeta de crédito · Listo en 2 minutos
-      </p>
-
+      <p className="mt-5 text-xs text-gray-500">Sin tarjeta de crédito · Listo en 2 minutos</p>
     </div>
   );
 }

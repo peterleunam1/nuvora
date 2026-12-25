@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 import { Typography } from "../atoms";
 
@@ -39,44 +38,26 @@ export default function SectionHeader({
 
   return (
     <div
-      className={`
-        flex w-full flex-col
-        ${alignment === "center"
-          ? "items-center text-center"
-          : "items-start text-left"}
-        ${className}
-      `}
+      className={`flex w-full flex-col ${
+        alignment === "center" ? "items-center text-center" : "items-start text-left"
+      } ${className} `}
     >
       <Typography
         variant="eyebrow"
-        className={`
-          text-[10px] sm:text-[11px]
-          font-semibold uppercase tracking-[0.12em]
-          ${isDark ? "text-[#A4D8C9]" : "text-[#47766D]"}
-        `}
+        className={`text-[10px] font-semibold tracking-[0.12em] uppercase sm:text-[11px] ${isDark ? "text-[#A4D8C9]" : "text-[#47766D]"} `}
       >
         {eyebrow}
       </Typography>
 
       {variant === "hero" ? (
         <h1
-          className={`
-            mt-5 max-w-135
-            font-bold tracking-[-0.045em]
-            ${isDark ? "text-white" : "text-[#17211F]"}
-            ${styles.title}
-          `}
+          className={`mt-5 max-w-135 font-bold tracking-[-0.045em] ${isDark ? "text-white" : "text-[#17211F]"} ${styles.title} `}
         >
           {title}
         </h1>
       ) : (
         <h2
-          className={`
-            mt-3 max-w-162.5
-            font-bold tracking-[-0.035em]
-            ${isDark ? "text-white" : "text-[#17211F]"}
-            ${styles.title}
-          `}
+          className={`mt-3 max-w-162.5 font-bold tracking-[-0.035em] ${isDark ? "text-white" : "text-[#17211F]"} ${styles.title} `}
         >
           {title}
         </h2>
@@ -85,12 +66,7 @@ export default function SectionHeader({
       {description && (
         <Typography
           variant="description"
-          className={`
-            ${styles.gap}
-            max-w-155
-            ${isDark ? "text-white/65" : "text-gray-500"}
-            ${styles.description}
-          `}
+          className={` ${styles.gap} max-w-155 ${isDark ? "text-white/65" : "text-gray-500"} ${styles.description} `}
         >
           {description}
         </Typography>

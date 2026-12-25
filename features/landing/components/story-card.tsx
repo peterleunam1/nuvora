@@ -23,20 +23,10 @@ export default function StoryCard({
 }: StoryCardProps) {
   return (
     <Card>
-      <BrandVisual
-        initials={initials}
-        image={image}
-        background={background}
-        alt={title}
-      />
+      <BrandVisual initials={initials} image={image} background={background} alt={title} />
 
       <div className="flex flex-1 flex-col px-2 pb-2">
-        <StoryContent
-          location={location}
-          title={title}
-          description={description}
-          href={href}
-        />
+        <StoryContent location={location} title={title} description={description} href={href} />
       </div>
     </Card>
   );

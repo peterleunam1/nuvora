@@ -8,7 +8,6 @@ type BrandVisualProps = {
   alt?: string;
 };
 
-
 export default function BrandVisual({
   initials,
   image,
@@ -31,10 +30,7 @@ export default function BrandVisual({
           className="h-full w-full object-cover"
         />
       ) : (
-        <span
-          className="text-4xl font-bold tracking-tight"
-          style={{ color: initialsColor }}
-        >
+        <span className="text-4xl font-bold tracking-tight" style={{ color: initialsColor }}>
           {initials}
         </span>
       )}

@@ -40,7 +40,6 @@ export const chartBars: ChartBar[] = [
   { height: "92%", delay: "650ms", active: true },
 ];
 
-
 export const dashboardContent: { [key in FeatureType]: DashboardContent } = {
   transactions: {
     eyebrow: "MOVIMIENTOS",

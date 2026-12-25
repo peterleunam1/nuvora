@@ -1,29 +1,16 @@
-import {Typography} from "@/components/atoms";
+import { Typography } from "@/components/atoms";
 import { PropsWithChildren } from "react";
 import { SectionHeader } from "@/components/molecules";
-
-
 
 export default function BenefitsSection({ children }: PropsWithChildren) {
   return (
     <section
       id="beneficios"
-      className="       
-      mx-auto
-            max-w-7xl
-            items-center
-            gap-12
-            px-6
-            py-8
-            sm:px-10
-            lg:grid-cols-2
-            lg:gap-16
-            lg:px-12
-            lg:py-15"
+      className="mx-auto max-w-7xl items-center gap-12 px-6 py-8 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-15"
     >
       <div className="mx-auto max-w-7xl pb-10">
         {/* Encabezado azul */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-8">
+        <div className="flex flex-col gap-4 pb-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             variant="section"
             eyebrow="Beneficios"
@@ -40,8 +27,8 @@ export default function BenefitsSection({ children }: PropsWithChildren) {
               "
           />
           <Typography variant="description" className="text-sm">
-            Combinamos tecnología confiable con una experiencia simple, para que
-            dediques tu tiempo a vender y no a cuadrar cuentas.
+            Combinamos tecnología confiable con una experiencia simple, para que dediques tu tiempo
+            a vender y no a cuadrar cuentas.
           </Typography>
         </div>
         <hr />
