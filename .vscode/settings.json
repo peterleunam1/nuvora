@@ -1,5 +1,5 @@
 {
-  "conventionalCommits.scopes": ["landing", "architecture"],
+  "conventionalCommits.scopes": ["landing", "architecture", "auth"],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {

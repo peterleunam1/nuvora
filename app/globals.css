@@ -149,3 +149,12 @@
     animation: none;
   }
 }
+@layer components {
+  .auth-background {
+    background-image: url("/images/auth-pattern.svg");
+    background-repeat: no-repeat;
+    background-position: center 40%;
+    background-size: min(55vw, 720px) auto;
+    animation: floating-background 10s ease-in-out infinite;
+  }
+}
