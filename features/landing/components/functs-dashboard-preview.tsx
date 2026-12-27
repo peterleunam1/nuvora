@@ -1,8 +1,7 @@
 import { Typography } from "@/components/atoms";
 import { Wallet, HandCoins, FileSpreadsheet, CircleCheck } from "lucide-react";
 import { dashboardContent } from "../constants";
-
-export type FeatureType = "transactions" | "loans" | "reports";
+import { FeatureType } from "../types";
 
 type FeaturesDashboardPreviewProps = {
   activeFeature: FeatureType;
