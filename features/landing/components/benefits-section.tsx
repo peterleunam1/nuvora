@@ -6,10 +6,9 @@ export default function BenefitsSection({ children }: PropsWithChildren) {
   return (
     <section
       id="beneficios"
-      className="mx-auto max-w-7xl items-center gap-12 px-6 py-8 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-15"
+      className="mx-auto max-w-7xl items-center gap-12 px-6 py-8 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-15"
     >
       <div className="mx-auto max-w-7xl pb-10">
-        {/* Encabezado azul */}
         <div className="flex flex-col gap-4 pb-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             variant="section"
@@ -32,7 +31,6 @@ export default function BenefitsSection({ children }: PropsWithChildren) {
           </Typography>
         </div>
         <hr />
-        {/* Contenido rojo: componente existente */}
         <div className="mt-10">{children}</div>
       </div>
     </section>

@@ -2,35 +2,12 @@
 
 import { useState } from "react";
 
-import FunctsDashboardPreview, { type FeatureType } from "./functs-dashboard-preview";
+import FunctsDashboardPreview from "./functs-dashboard-preview";
 import FunctItem from "./funct-item";
 import { Typography } from "@/components/atoms";
 import { SectionHeader } from "@/components/molecules";
-
-const features: {
-  id: FeatureType;
-  title: string;
-  description: string;
-}[] = [
-  {
-    id: "transactions",
-    title: "Ingresos y gastos",
-    description:
-      "Anota cada movimiento en segundos y organízalo por categorías para saber en qué se va tu dinero.",
-  },
-  {
-    id: "loans",
-    title: "Préstamos y cobros",
-    description:
-      "Controla cuotas, fechas y saldos pendientes, con recordatorios para que nada se te pase.",
-  },
-  {
-    id: "reports",
-    title: "Reportes claros",
-    description:
-      "Conoce los resultados de tu negocio de un vistazo y descarga tus reportes en Excel o PDF.",
-  },
-];
+import { FeatureType } from "../types";
+import { features } from "../constants";
 
 type FunctsSectionProps = {
   onExplore?: () => void;
@@ -41,8 +18,7 @@ export default function FunctsSection({ onExplore }: FunctsSectionProps) {
 
   return (
     <section id="funciones" className="overflow-hidden">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-8 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pt-15 lg:pb-26">
-        {/* LEFT: Features */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-8 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pt-15 lg:pb-26">
         <div className="flex flex-col items-start">
           <SectionHeader
             eyebrow="Funciones"
@@ -61,8 +37,6 @@ export default function FunctsSection({ onExplore }: FunctsSectionProps) {
             theme="light"
             className="max-w-xl"
           />
-
-          {/* Interactive feature list */}
           <div className="mt-8 flex w-full flex-col gap-5">
             {features.map((feature) => (
               <FunctItem
@@ -84,9 +58,7 @@ export default function FunctsSection({ onExplore }: FunctsSectionProps) {
           </Typography>
         </div>
 
-        {/* RIGHT: Interactive dashboard */}
         <div className="relative flex min-h-95 items-center justify-center overflow-hidden rounded-[24px] bg-[#EAF1EF] px-3 py-8 sm:min-h-120 sm:px-6 lg:min-h-130">
-          {/* Ambient glow */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B9DED1]/50 blur-[70px]"

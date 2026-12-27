@@ -4,3 +4,4 @@ export { default as SectionHeader } from "./section-header";
 export { default as SimpleDropdown } from "./simple-drop-down";
 export { default as StatItem } from "./stat-item";
 export { default as Input } from "./input";
+export { default as CustomDialog } from "./custom-dialog";

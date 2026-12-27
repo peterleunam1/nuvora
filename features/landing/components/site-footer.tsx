@@ -4,11 +4,9 @@ import { featureItems } from "../constants";
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-[#0F3D3E] text-white">
-      <div className="mx-auto max-w-7xl px-6 pt-12 sm:px-10 sm:pt-14 lg:px-12">
-        {/* Main footer */}
+    <footer className="w-full bg-[#0F3D3E] text-white">
+      <div className="mx-auto max-w-7xl px-6 pt-12 sm:px-8 sm:pt-14">
         <div className="flex flex-col gap-10 border-b border-white/15 pb-10 md:flex-row md:items-start md:justify-between">
-          {/* Brand */}
           <div className="max-w-xs">
             <a
               href="#inicio"
@@ -27,7 +25,6 @@ export default function SiteFooter() {
             </Typography>
           </div>
 
-          {/* Navigation */}
           <div className="flex flex-col gap-4">
             <Typography as="span" variant="eyebrow" className="text-[#A4D8C9]">
               Explora
@@ -46,7 +43,6 @@ export default function SiteFooter() {
             </nav>
           </div>
 
-          {/* Contact CTA */}
           <div className="flex flex-col gap-3">
             <Typography as="span" variant="eyebrow" className="text-[#A4D8C9]">
               ¿Tienes preguntas?
@@ -65,13 +61,13 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom footer */}
         <div className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-[11px] text-white/50">
-            © 2026 Nuvora. Todos los derechos reservados.
+            © 2027 Nuvora. Todos los derechos reservados.
           </span>
-
-          <span className="text-[11px] text-white/50">Finanzas inteligentes para tu negocio.</span>
+          <Typography as="p" variant="description" className="text-[11px] text-white/50">
+            Finanzas inteligentes para tu negocio.
+          </Typography>
         </div>
       </div>
     </footer>
