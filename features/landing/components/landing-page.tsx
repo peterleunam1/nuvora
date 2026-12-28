@@ -14,7 +14,7 @@ import BenefitsSection from "./benefits-section";
 
 export default function LandingPage() {
   const handleStart = () => {
-    window.location.href = "/registro/negocio";
+    window.location.href = "/register/business";
   };
   const onSubmitEmail = (email: string) => {
     console.warn("Email submitted:", email);

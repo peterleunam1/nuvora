@@ -17,7 +17,7 @@ export default function Button({
 
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold transition-colors ${styles[variant]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold transition-colors ${styles[variant]} ${className}`}
       {...props}
     >
       {children}

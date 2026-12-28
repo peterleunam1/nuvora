@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
-import { Button, Card, Typography } from "@/components/atoms";
+import { Button, Card, LinkComponent, Typography } from "@/components/atoms";
 import { Input } from "@/components/molecules";
 
 import { loginSchema, type LoginFormValues } from "../schemas/login-schema";
@@ -25,8 +25,6 @@ export default function LoginForm() {
   });
 
   const onSubmit = async (values: LoginFormValues) => {
-    // TODO: Integrar autenticación con Supabase Auth.
-    // Normalizar el correo antes de enviarlo.
     const credentials = {
       ...values,
       email: values.email.trim().toLowerCase(),
@@ -36,7 +34,7 @@ export default function LoginForm() {
   };
 
   return (
-    <Card style="w-full max-w-[400px] px-6 py-4 md:px-10 md:py-11 hover:translate-y-0">
+    <Card style="w-full max-w-[460px] px-6 py-4 md:px-10 md:py-11 hover:translate-y-0">
       {/* Header */}
       <div className="mb-8 space-y-3">
         <Typography as="h1" variant="title" className="text-5xl leading-tight tracking-tight">
@@ -48,9 +46,7 @@ export default function LoginForm() {
         </Typography>
       </div>
 
-      {/* Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-        {/* Email */}
         <Input
           id="email"
           label="Correo electrónico"
@@ -62,13 +58,11 @@ export default function LoginForm() {
           {...register("email")}
         />
 
-        {/* Password */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="password" className="text-sm font-medium text-[#17211F]">
               Contraseña
             </label>
-
             <Link
               href="/forgot-password"
               className="text-xs font-medium text-[#0F3D3E] transition-colors duration-200 hover:text-[#47766D] hover:underline"
@@ -89,7 +83,6 @@ export default function LoginForm() {
           />
         </div>
 
-        {/* Submit */}
         <Button
           type="submit"
           variant="dark"
@@ -107,16 +100,10 @@ export default function LoginForm() {
         </Button>
       </form>
 
-      {/* Register */}
       <div className="mt-7 text-center">
         <Typography as="p" variant="description" className="text-sm">
           ¿Todavía no tienes una cuenta?{" "}
-          <Link
-            href="/register"
-            className="font-semibold text-[#0F3D3E] transition-colors duration-200 hover:text-[#47766D] hover:underline"
-          >
-            Regístrate gratis
-          </Link>
+          <LinkComponent href="/register/business" text="Regístrate gratis" />
         </Typography>
       </div>
     </Card>
