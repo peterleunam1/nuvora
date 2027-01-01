@@ -5,23 +5,21 @@ import {
   RegisterBusinessParams,
   ResetPasswordParams,
 } from "../types/auth.types";
-
-const AUTH_ERROR_MESSAGES = {
-  general: "No pudimos crear tu cuenta. Verifica tus datos e inténtalo nuevamente.",
-  existingUser:
-    "No fue posible completar el registro. Si ya tienes una cuenta, puedes iniciar sesión.",
-  unexpected: "Algo salió mal. Por favor, inténtalo nuevamente en unos momentos.",
-  resend: "No pudimos reenviar el correo de confirmación. Inténtalo nuevamente.",
-  verification:
-    "No pudimos verificar tu correo electrónico. El enlace puede haber expirado o ya no ser válido.",
-  invalidCredentials: "El correo electrónico o la contraseña son incorrectos.",
-  emailNotConfirmed: "Debes confirmar tu correo electrónico antes de iniciar sesión.",
-  tooManyRequests: "Has realizado demasiados intentos. Espera unos minutos e inténtalo nuevamente.",
-  forgotPassword: "No pudimos enviar el enlace de recuperación. Inténtalo nuevamente.",
-  updatePassword: "No pudimos actualizar tu contraseña. Inténtalo nuevamente.",
-};
+import { AUTH_ERROR_MESSAGES } from "../constants";
 
 const getEmailRedirectTo = () => `${window.location.origin}/callback`;
+
+const {
+  general,
+  existingUser,
+  unexpected,
+  resend,
+  invalidCredentials,
+  emailNotConfirmed,
+  tooManyRequests,
+  forgotPassword,
+  updatePassword,
+} = AUTH_ERROR_MESSAGES;
 
 export const authService = {
   async registerBusiness(params: RegisterBusinessParams) {
@@ -44,15 +42,15 @@ export const authService = {
     });
 
     if (error) {
-      throw new Error(AUTH_ERROR_MESSAGES.general);
+      throw new Error(general);
     }
 
     if (!data.user) {
-      throw new Error(AUTH_ERROR_MESSAGES.unexpected);
+      throw new Error(unexpected);
     }
 
     if (data.user.identities?.length === 0) {
-      throw new Error(AUTH_ERROR_MESSAGES.existingUser);
+      throw new Error(existingUser);
     }
 
     return data.user;
@@ -67,22 +65,22 @@ export const authService = {
 
     if (error) {
       if (error.code === "email_not_confirmed") {
-        throw new Error(AUTH_ERROR_MESSAGES.emailNotConfirmed);
+        throw new Error(emailNotConfirmed);
       }
 
       if (error.code === "over_request_rate_limit") {
-        throw new Error(AUTH_ERROR_MESSAGES.tooManyRequests);
+        throw new Error(tooManyRequests);
       }
 
       if (error.code === "invalid_credentials") {
-        throw new Error(AUTH_ERROR_MESSAGES.invalidCredentials);
+        throw new Error(invalidCredentials);
       }
 
-      throw new Error(AUTH_ERROR_MESSAGES.unexpected);
+      throw new Error(unexpected);
     }
 
     if (!data.user || !data.session) {
-      throw new Error(AUTH_ERROR_MESSAGES.unexpected);
+      throw new Error(unexpected);
     }
 
     return data.user;
@@ -100,7 +98,7 @@ export const authService = {
     });
 
     if (error) {
-      throw new Error(AUTH_ERROR_MESSAGES.resend);
+      throw new Error(resend);
     }
   },
 
@@ -126,7 +124,7 @@ export const authService = {
           status: error.status,
         });
 
-        throw new Error(AUTH_ERROR_MESSAGES.forgotPassword);
+        throw new Error(forgotPassword);
       }
     } catch (error) {
       console.error("[AUTH SERVICE FORGOT PASSWORD ERROR]", error);
@@ -144,17 +142,27 @@ export const authService = {
       });
 
       if (error) {
+        if (error.code === "invalid_password") {
+          throw new Error("La contraseña no cumple con los requisitos de seguridad.");
+        }
+
+        if (error.code === "same_password") {
+          throw new Error(
+            "La contraseña no puede ser la misma que la anterior. Por favor, elige una diferente.",
+          );
+        }
+
         console.error("[SUPABASE UPDATE PASSWORD ERROR]", {
           message: error.message,
           code: error.code,
           status: error.status,
         });
 
-        throw new Error(AUTH_ERROR_MESSAGES.updatePassword);
+        throw new Error(updatePassword);
       }
 
       if (!data.user) {
-        throw new Error(AUTH_ERROR_MESSAGES.updatePassword);
+        throw new Error(updatePassword);
       }
     } catch (error) {
       console.error("[AUTH SERVICE UPDATE PASSWORD ERROR]", error);

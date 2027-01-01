@@ -12,11 +12,8 @@ import {
   businessRegisterSchema,
   BusinessRegisterValues,
 } from "../schemas/register-schema";
-import { BUSINESS_CATEGORIES } from "../constants";
-
-const STEPS = [{ label: "Tus datos" }, { label: "Tu negocio" }];
-
-const PERSONAL_FIELDS = ["firstName", "lastName", "email", "password"] as const;
+import { BUSINESS_CATEGORIES, PERSONAL_FIELDS, STEPS } from "../constants";
+import { PUBLIC_ROUTES } from "@/shared/constants";
 
 type BusinessRegisterFormProps = {
   onSubmit: (values: BusinessRegisterValues) => Promise<void> | void;
@@ -221,7 +218,7 @@ export function BusinessRegisterForm({ onSubmit }: BusinessRegisterFormProps) {
                 >
                   <RefreshCw
                     size={16}
-                    className={isSubmitting ? "animate-spin" : ""}
+                    className={isSubmitting ? "animate-spin" : "hidden"}
                     aria-hidden="true"
                   />
 
@@ -246,7 +243,7 @@ export function BusinessRegisterForm({ onSubmit }: BusinessRegisterFormProps) {
         </form>
       </div>
       <Typography variant="description" as="span" className="w-full text-center">
-        ¿Ya tienes una cuenta? <LinkComponent href="/login" text="Inicia sesión" />
+        ¿Ya tienes una cuenta? <LinkComponent href={PUBLIC_ROUTES.LOGIN} text="Inicia sesión" />
       </Typography>
     </Card>
   );

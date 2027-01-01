@@ -6,6 +6,7 @@ import { BusinessRegisterForm } from "./business-register-form";
 import { BusinessRegisterValues } from "../schemas/register-schema";
 import { useRouter } from "next/navigation";
 import { useRegisterBusiness } from "../hooks";
+import { PUBLIC_ROUTES } from "@/shared/constants";
 
 export default function BusinessRegisterPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function BusinessRegisterPage() {
       businessName: values.businessName,
       businessCategory: values.category,
     });
-    router.push("/verify-email");
+    router.push(PUBLIC_ROUTES.VERIFY_EMAIL);
     sessionStorage.setItem("nuvora:verification-email", values.email);
   };
 

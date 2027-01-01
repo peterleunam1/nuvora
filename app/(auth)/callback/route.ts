@@ -1,7 +1,10 @@
 import { authServerService } from "@/features/auth/services/auth-server.service";
+import { PRIVATE_ROUTES, PUBLIC_ROUTES } from "@/shared/constants";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
+  const { RESET_PASSWORD, LOGIN, FORGOT_PASSWORD } = PUBLIC_ROUTES;
+  const { DASHBOARD } = PRIVATE_ROUTES;
   const url = new URL(request.url);
 
   const code = url.searchParams.get("code");
@@ -11,11 +14,10 @@ export async function GET(request: Request) {
 
   const isPasswordRecovery = flow === "recovery";
 
-  const successPath = isPasswordRecovery ? "/reset-password" : "/dashboard";
+  const successPath = isPasswordRecovery ? RESET_PASSWORD : DASHBOARD;
 
-  const errorPath = isPasswordRecovery ? "/forgot-password" : "/login";
+  const errorPath = isPasswordRecovery ? FORGOT_PASSWORD : LOGIN;
 
-  // Supabase puede devolver errores directamente en la URL.
   if (error || errorCode) {
     const redirectUrl = new URL(errorPath, url.origin);
 

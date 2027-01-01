@@ -77,9 +77,9 @@ export function ResetPasswordForm({ onSubmit }: ResetPasswordFormProps) {
   }
 
   return (
-    <Card style="w-full max-w-[400px] px-6 py-8 md:px-10 md:py-11 hover:translate-y-0">
-      <div className="mb-8">
-        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF1EF]">
+    <Card style="w-full max-w-[480px] px-6 py-8 md:px-10 md:py-11 hover:translate-y-0">
+      <div className="flex flex-col items-center text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF1EF]">
           <LockKeyhole size={24} className="text-[#0F3D3E]" />
         </div>
 
@@ -91,6 +91,10 @@ export function ResetPasswordForm({ onSubmit }: ResetPasswordFormProps) {
           Elige una contraseña segura para proteger el acceso a tu cuenta.
         </Typography>
       </div>
+
+      {errors.root?.server?.message && (
+        <AlertMessage variant="destructive" message={errors.root.server.message} />
+      )}
 
       <form onSubmit={handleSubmit(handleResetPassword)} className="space-y-5" noValidate>
         <Input
@@ -126,10 +130,6 @@ export function ResetPasswordForm({ onSubmit }: ResetPasswordFormProps) {
             <li>• Al menos un número.</li>
           </ul>
         </div>
-
-        {errors.root?.server?.message && (
-          <AlertMessage variant="destructive" message={errors.root.server.message} />
-        )}
 
         <Button type="submit" variant="dark" disabled={isSubmitting} className="w-full">
           <RefreshCw size={16} className={isSubmitting ? "animate-spin" : ""} aria-hidden="true" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, MailCheck, RefreshCw } from "lucide-react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
@@ -12,12 +12,15 @@ import {
   forgotPasswordSchema,
   type ForgotPasswordFormValues,
 } from "../schemas/forgot-password-schema";
+import { PUBLIC_ROUTES } from "@/shared/constants";
+import { useUrlErrors } from "../hooks";
 type ForgotPasswordFormProps = {
   onSubmit: (values: ForgotPasswordFormValues) => Promise<void> | void;
+  handleError?: (value: string) => void;
 };
 
-export function ForgotPasswordForm({ onSubmit }: ForgotPasswordFormProps) {
-  const [isSubmitted, setIsSubmitted] = useState(false);
+export function ForgotPasswordForm({ onSubmit, handleError }: ForgotPasswordFormProps) {
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
   const {
     register,
@@ -33,39 +36,7 @@ export function ForgotPasswordForm({ onSubmit }: ForgotPasswordFormProps) {
     mode: "onChange",
   });
 
-  useEffect(() => {
-    try {
-      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-
-      const searchParams = new URLSearchParams(window.location.search);
-
-      const errorCode = hashParams.get("error_code") || searchParams.get("error");
-
-      if (!errorCode) {
-        return;
-      }
-
-      const errorMessages: Record<string, string> = {
-        otp_expired:
-          "El enlace de recuperación ha expirado o ya fue utilizado. Solicita uno nuevo.",
-        access_denied: "No pudimos validar el enlace de recuperación. Solicita uno nuevo.",
-        missing_code: "No encontramos el código de recuperación. Solicita un nuevo enlace.",
-        recovery_failed: "No pudimos validar tu solicitud de recuperación. Inténtalo nuevamente.",
-      };
-
-      setError("root.server", {
-        type: "server",
-        message:
-          errorMessages[errorCode] ||
-          "No pudimos procesar el enlace de recuperación. Solicita uno nuevo.",
-      });
-
-      // Limpiamos los parámetros de error de la URL.
-      window.history.replaceState(null, "", window.location.pathname);
-    } catch (error) {
-      console.error("[FORGOT PASSWORD URL ERROR]", error);
-    }
-  }, [setError]);
+  useUrlErrors({ handleError });
 
   const handleForgotPassword = async (values: ForgotPasswordFormValues) => {
     try {
@@ -103,7 +74,7 @@ export function ForgotPasswordForm({ onSubmit }: ForgotPasswordFormProps) {
           </Typography>
 
           <LinkComponent
-            href="/login"
+            href={PUBLIC_ROUTES.LOGIN}
             className="mt-6 flex items-center justify-center gap-2 text-sm"
             text={
               <>
@@ -153,7 +124,7 @@ export function ForgotPasswordForm({ onSubmit }: ForgotPasswordFormProps) {
       </form>
 
       <LinkComponent
-        href="/login"
+        href={PUBLIC_ROUTES.LOGIN}
         className="flex items-center justify-center gap-2 text-sm"
         text={
           <>

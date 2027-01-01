@@ -1,11 +1,9 @@
 import "server-only";
 
 import { createClient } from "@/infrastructure/supabase/server";
+import { AUTH_ERROR_MESSAGES } from "../constants";
 
-const AUTH_ERROR_MESSAGES = {
-  callback:
-    "No pudimos completar la autenticación. El enlace puede haber expirado o ya no ser válido.",
-};
+const { callback } = AUTH_ERROR_MESSAGES;
 
 export const authServerService = {
   async exchangeCodeForSession(code: string) {
@@ -21,11 +19,11 @@ export const authServerService = {
           status: error.status,
         });
 
-        throw new Error(AUTH_ERROR_MESSAGES.callback);
+        throw new Error(callback);
       }
 
       if (!data.user) {
-        throw new Error(AUTH_ERROR_MESSAGES.callback);
+        throw new Error(callback);
       }
 
       return data.user;

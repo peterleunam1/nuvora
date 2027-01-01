@@ -9,12 +9,15 @@ import { Button, Card, LinkComponent, Typography } from "@/components/atoms";
 import { AlertMessage, Input } from "@/components/molecules";
 
 import { loginSchema, type LoginFormValues } from "../schemas/login-schema";
+import { PUBLIC_ROUTES } from "@/shared/constants";
+import { useUrlErrors } from "../hooks";
 
 type LoginFormProps = {
   onSubmit: (values: LoginFormValues) => Promise<void> | void;
+  handleUrlError: (value: string) => void;
 };
 
-export default function LoginForm({ onSubmit }: LoginFormProps) {
+export default function LoginForm({ onSubmit, handleUrlError }: LoginFormProps) {
   const {
     register,
     clearErrors,
@@ -29,7 +32,7 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
     },
     mode: "onChange",
   });
-
+  useUrlErrors({ handleError: handleUrlError });
   const handleLogin = async (values: LoginFormValues) => {
     clearErrors("root.server");
 
@@ -52,7 +55,6 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
 
   return (
     <Card style="w-full max-w-[460px] px-6 py-4 md:px-10 md:py-11 hover:translate-y-0">
-      {/* Header */}
       <div className="space-y-3">
         <Typography as="h1" variant="title" className="text-5xl leading-tight tracking-tight">
           Qué bueno verte de nuevo.
@@ -121,7 +123,7 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
       <div className="mt-7 text-center">
         <Typography as="p" variant="description" className="text-sm">
           ¿Todavía no tienes una cuenta?{" "}
-          <LinkComponent href="/register/business" text="Regístrate gratis" />
+          <LinkComponent href={PUBLIC_ROUTES.REGISTER_BUSINESS} text="Regístrate gratis" />
         </Typography>
       </div>
     </Card>

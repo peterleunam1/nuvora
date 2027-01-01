@@ -6,7 +6,6 @@ import { useResendConfirmation, useVerificationEmail } from "../hooks";
 
 export default function EmailVerificationPage() {
   const { email } = useVerificationEmail();
-
   const { resendEmail } = useResendConfirmation();
 
   if (!email) return null;

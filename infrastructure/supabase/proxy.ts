@@ -1,12 +1,7 @@
+import { GUEST_ONLY_ROUTES, PROTECTED_ROUTES, PUBLIC_ROUTES } from "@/shared/constants";
 import { hasEnvVars } from "@/shared/utils";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-
-const PROTECTED_ROUTES = ["/dashboard"];
-
-const GUEST_ONLY_ROUTES = ["/login", "/register/business", "/verify-email", "/forgot-password"];
-
-const CALLBACK_ROUTE = "/callback";
 
 const matchesRoute = (pathname: string, routes: string[]) => {
   return routes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
@@ -53,7 +48,7 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   const isAuthenticated = Boolean(user);
-  const isCallbackRoute = pathname === CALLBACK_ROUTE;
+  const isCallbackRoute = pathname === PUBLIC_ROUTES.CALLBACK;
 
   // The callback must remain accessible to complete PKCE verification.
   if (isCallbackRoute) {
