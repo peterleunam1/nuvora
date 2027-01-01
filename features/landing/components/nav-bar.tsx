@@ -105,9 +105,9 @@ export default function Navbar() {
 
                     <NavLink href="/login">Iniciar sesión</NavLink>
 
-                    <NavLink href="/registro/negocio">Registro tipo negocio</NavLink>
+                    <NavLink href="/register/business">Registro tipo negocio</NavLink>
 
-                    <NavLink href="/registro/cliente">Registro tipo cliente</NavLink>
+                    <NavLink href="/register/client">Registro tipo cliente</NavLink>
                   </div>
                 </div>
               </SheetContent>

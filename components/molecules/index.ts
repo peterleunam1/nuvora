@@ -6,3 +6,4 @@ export { default as StatItem } from "./stat-item";
 export { default as Input } from "./input";
 export { default as CustomDialog } from "./custom-dialog";
 export { default as FormStepper } from "./form-stepper";
+export { default as AlertMessage } from "./alert-message";

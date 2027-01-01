@@ -1,13 +1,28 @@
 "use client";
 
 import { SectionHeader } from "@/components/molecules";
-import { BusinessRegisterValues } from "../schemas/register-schema";
+
 import { BusinessRegisterForm } from "./business-register-form";
+import { BusinessRegisterValues } from "../schemas/register-schema";
+import { useRouter } from "next/navigation";
+import { useRegisterBusiness } from "../hooks";
 
 export default function BusinessRegisterPage() {
+  const router = useRouter();
+  const { registerBusiness } = useRegisterBusiness();
+
   const handleRegister = async (values: BusinessRegisterValues) => {
-    // Próximo paso: conectar con Supabase Auth
-    alert(JSON.stringify(values));
+    await registerBusiness({
+      email: values.email,
+      password: values.password,
+      firstName: values.firstName,
+      lastName: values.lastName,
+      phone: values.phone,
+      businessName: values.businessName,
+      businessCategory: values.category,
+    });
+    router.push("/verify-email");
+    sessionStorage.setItem("nuvora:verification-email", values.email);
   };
 
   return (

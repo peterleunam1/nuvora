@@ -1,19 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
 import { Button, Card, LinkComponent, Typography } from "@/components/atoms";
-import { Input } from "@/components/molecules";
+import { AlertMessage, Input } from "@/components/molecules";
 
 import { loginSchema, type LoginFormValues } from "../schemas/login-schema";
 
-export default function LoginForm() {
+type LoginFormProps = {
+  onSubmit: (values: LoginFormValues) => Promise<void> | void;
+};
+
+export default function LoginForm({ onSubmit }: LoginFormProps) {
   const {
     register,
+    clearErrors,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
@@ -24,19 +30,30 @@ export default function LoginForm() {
     mode: "onChange",
   });
 
-  const onSubmit = async (values: LoginFormValues) => {
-    const credentials = {
-      ...values,
-      email: values.email.trim().toLowerCase(),
-    };
+  const handleLogin = async (values: LoginFormValues) => {
+    clearErrors("root.server");
 
-    console.warn("Login credentials:", credentials);
+    try {
+      const credentials = {
+        ...values,
+        email: values.email.trim().toLowerCase(),
+      };
+      await onSubmit(credentials);
+    } catch (error) {
+      setError("root.server", {
+        type: "server",
+        message:
+          error instanceof Error
+            ? error.message
+            : "No pudimos iniciar sesión. Inténtalo nuevamente.",
+      });
+    }
   };
 
   return (
     <Card style="w-full max-w-[460px] px-6 py-4 md:px-10 md:py-11 hover:translate-y-0">
       {/* Header */}
-      <div className="mb-8 space-y-3">
+      <div className="space-y-3">
         <Typography as="h1" variant="title" className="text-5xl leading-tight tracking-tight">
           Qué bueno verte de nuevo.
         </Typography>
@@ -45,8 +62,15 @@ export default function LoginForm() {
           Inicia sesión y descubre cómo va tu negocio hoy.
         </Typography>
       </div>
-
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+      {errors.root?.server && (
+        <AlertMessage
+          message={errors.root.server.message || "Ocurrió un error inesperado."}
+          title=""
+          variant="destructive"
+          className="my-2"
+        />
+      )}
+      <form onSubmit={handleSubmit(handleLogin)} className="space-y-5" noValidate>
         <Input
           id="email"
           label="Correo electrónico"
@@ -87,16 +111,10 @@ export default function LoginForm() {
           type="submit"
           variant="dark"
           disabled={isSubmitting}
-          className="mt-2 w-full justify-center !rounded-full !py-4 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 w-full justify-center rounded-full! py-4! transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? (
-            "Iniciando sesión..."
-          ) : (
-            <>
-              Iniciar sesión
-              <ArrowRight size={16} />
-            </>
-          )}
+          <RefreshCw size={16} className={isSubmitting ? "animate-spin" : ""} aria-hidden="true" />
+          {isSubmitting ? "Iniciando sesión..." : <>Iniciar sesión</>}
         </Button>
       </form>
 

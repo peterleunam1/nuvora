@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, RefreshCw } from "lucide-react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
 import { Button, Card, LinkComponent, Typography } from "@/components/atoms";
-import { FormStepper, Input, SimpleDropdown } from "@/components/molecules";
+import { AlertMessage, FormStepper, Input, SimpleDropdown } from "@/components/molecules";
 import {
   businessRegisterDefaultValues,
   businessRegisterSchema,
@@ -29,6 +29,8 @@ export function BusinessRegisterForm({ onSubmit }: BusinessRegisterFormProps) {
     setValue,
     watch,
     register,
+    setError,
+    clearErrors,
     handleSubmit,
     trigger,
     formState: { errors, isSubmitting },
@@ -54,7 +56,15 @@ export function BusinessRegisterForm({ onSubmit }: BusinessRegisterFormProps) {
   };
 
   const handleFormSubmit = async (values: BusinessRegisterValues) => {
-    await onSubmit(values);
+    clearErrors("root.server");
+    try {
+      await onSubmit(values);
+    } catch (error) {
+      setError("root.server", {
+        type: "server",
+        message: error instanceof Error ? error.message : "Ocurrió un error inesperado.",
+      });
+    }
   };
   const handleCategoryValue = (value: string) => {
     setValue("category", value, {
@@ -80,13 +90,20 @@ export function BusinessRegisterForm({ onSubmit }: BusinessRegisterFormProps) {
           <Typography as="h2" variant="title">
             {title}
           </Typography>
-
           <Typography as="p" variant="description">
             {description}
           </Typography>
         </div>
 
         <FormStepper steps={STEPS} currentStep={currentStep} />
+
+        {errors.root?.server?.message && (
+          <AlertMessage
+            variant="destructive"
+            title="No pudimos crear tu cuenta"
+            message={errors.root.server.message}
+          />
+        )}
 
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-6" noValidate>
           {currentStep === 1 && (
@@ -202,6 +219,12 @@ export function BusinessRegisterForm({ onSubmit }: BusinessRegisterFormProps) {
                   disabled={isSubmitting}
                   className="flex-1 justify-center"
                 >
+                  <RefreshCw
+                    size={16}
+                    className={isSubmitting ? "animate-spin" : ""}
+                    aria-hidden="true"
+                  />
+
                   {isSubmitting ? "Creando cuenta..." : "Crear mi cuenta"}
                   {!isSubmitting && <ArrowRight size={16} />}
                 </Button>
