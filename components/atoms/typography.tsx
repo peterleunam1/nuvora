@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 type TypographyProps = HTMLAttributes<HTMLElement> & {
-  as?: "h2" | "h3" | "p" | "span";
+  as?: "h1" | "h2" | "h3" | "p" | "span";
   variant?: "eyebrow" | "title" | "description" | "label";
 };
 

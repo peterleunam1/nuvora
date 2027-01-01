@@ -5,3 +5,5 @@ export { default as FeatureIcon } from "./feature-icon";
 export { default as Logo } from "./logo";
 export { default as Typography } from "./typography";
 export { default as RadioButton } from "./radio-button";
+export { default as FormStepIndicator } from "./form-step-indicator";
+export { default as LinkComponent } from "./link";
